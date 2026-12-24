@@ -13,7 +13,7 @@ const subs=[];export const onLang=f=>subs.push(f);
 const lines=e=>{e.innerHTML=e.innerHTML.split(/<br\s*\/?>/).map((l,n)=>`<span class="ln" style="--n:${n}"><span>${l}</span></span>`).join('')};
 export function applyLang(){
  document.querySelectorAll('[data-zh]').forEach(e=>{e.dataset.en??=e.innerHTML;e.innerHTML=isZh()?e.dataset.zh:e.dataset.en;if(/^H[12]$/.test(e.tagName))lines(e)});
- document.querySelectorAll('[data-app]').forEach(e=>e.href='https://juanbufu.github.io/motiflab/?lang='+(isZh()?'zh':'en'));
+ document.querySelectorAll('[data-app]').forEach(e=>e.href='https://motiflab.sudox.top/?lang='+(isZh()?'zh':'en'));
  document.querySelectorAll('img[data-shot]').forEach(e=>e.src=shot(e.dataset.shot));
  document.getElementById('stage').setAttribute('aria-label',isZh()?'能弹的钢琴':'A piano you can play');
  document.getElementById('lang').lang=isZh()?'en':'zh-CN';
