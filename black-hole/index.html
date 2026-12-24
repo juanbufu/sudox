@@ -20,14 +20,45 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;opa
 .on #wait{opacity:0;animation:none}
 @keyframes b{50%{transform:scale(1.12)}}
 #inset{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-/* 电脑和横屏：居中放一块竖着的画面 */
-@media (min-aspect-ratio:3/4){html,body{background:#cbbd9b}#stage{width:auto;height:min(100%,900px);aspect-ratio:9/17}}
-@media (min-aspect-ratio:3/4) and (min-height:600px){#stage{height:min(94%,900px);border-radius:22px}}
+/* 仿抖音推荐流的外层：按 396 宽画好，再整体缩放到实际大小。尺寸和录屏用的那套一致 */
+#chrome{position:absolute;left:0;top:0;width:396px;transform-origin:0 0;pointer-events:none;color:#fff;font:12.5px/1.25 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;--t:0px;--b:0px}
+#chrome button,#chrome .nav{pointer-events:auto;touch-action:manipulation}
+.status{display:none;position:absolute;top:14px;left:30px;right:26px;justify-content:space-between;align-items:center;color:#14120f;font-size:15px;font-weight:600}.status svg{height:12px}
+.tabs{position:absolute;top:calc(14px + var(--t));left:0;right:0;display:flex;justify-content:center;gap:24px;font-size:16.5px;font-weight:600;text-shadow:0 0 4px rgba(0,0,0,.5)}
+.tabs i{font-style:normal;opacity:.78}.tabs span{position:relative}.tabs span:after{content:"";position:absolute;left:5px;right:5px;bottom:-6px;height:2.5px;border-radius:2px;background:#fff;box-shadow:0 0 3px rgba(0,0,0,.4)}
+.search{position:absolute;right:16px;top:calc(14px + var(--t));width:23px;height:23px;filter:drop-shadow(0 0 2px rgba(0,0,0,.5))}
+.side{position:absolute;right:9px;bottom:calc(120px + var(--b));width:50px;display:grid;gap:18px;justify-items:center;text-shadow:0 0 3px rgba(0,0,0,.65)}
+.side button{all:unset;display:grid;justify-items:center;gap:3px;width:50px;cursor:pointer;color:#fff}
+.side svg{width:34px;height:34px;fill:currentColor;filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}.side button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.side button:active svg{transform:scale(.88)}.side [aria-pressed=true] svg{animation:pop .38s ease-out}
+#like[aria-pressed=true] svg{color:#fe2c55}#fav[aria-pressed=true] svg{color:#ffc300}
+@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.22)}}
+.who{position:relative;margin-bottom:6px;display:grid;justify-items:center}.who svg{width:47px;height:47px;border-radius:50%;box-shadow:0 0 0 1.6px #fff;filter:none}
+.plus{position:absolute;bottom:-9px;width:20px;height:20px;border-radius:50%;background:#fe2c55;font-size:17px;line-height:19px;text-align:center;font-weight:600;text-shadow:none}
+.by{position:absolute;left:15px;bottom:calc(64px + var(--b));right:100px;line-height:1.55;font-size:14px}.by b{font-size:16.5px}
+.nav{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(50px + var(--b));padding-bottom:var(--b);display:flex;justify-content:space-around;align-items:center;background:#000;font-size:15.5px;color:rgba(255,255,255,.72)}
+.nav b{color:#fff}.nav u{box-sizing:border-box;text-decoration:none;border:2px solid #fff;border-radius:7px;width:35px;height:25px;line-height:19px;text-align:center;color:#fff;font-size:20px}
+/* 电脑和横屏：画一台完整的手机，带状态栏 */
+@media (min-aspect-ratio:3/4){html,body{background:#cfbf9f}#stage{width:auto;height:min(calc(96% - 16px),852px);aspect-ratio:396/852;border-radius:min(38px,4.4vh);box-shadow:0 0 0 8px #14120f}
+.status{display:flex}#chrome{--t:36px!important;--b:12px!important}}
+@media (prefers-reduced-motion:reduce){#wait,.side svg{animation:none!important}}
 </style>
 </head>
 <body>
-<main id="stage"><canvas id="game" aria-label="填满黑洞，点一下把坏心情丢进去"></canvas><div id="wait" role="status" aria-label="加载中"></div></main>
+<main id="stage"><canvas id="game" aria-label="填满黑洞，点一下把坏心情丢进去"></canvas><div id="wait" role="status" aria-label="加载中"></div>
+<div id="chrome">
+<div class="status" aria-hidden="true"><span id="time">20:48</span><svg viewBox="0 0 62 12" fill="#14120f"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.500" width="3" height="9.500" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="33.500" y=".6" width="24" height="10.800" rx="3" fill="none" stroke="#14120f" stroke-width="1.200"/><rect x="35.500" y="2.600" width="17" height="6.800" rx="1.500"/><rect x="59" y="4" width="2" height="4" rx="1"/></svg></div>
+<div class="tabs" aria-hidden="true"><i>关注</i><span>推荐</span></div>
+<svg aria-hidden="true" class="search" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5 5"/></svg>
+<div class="side"><div class="who" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#eadfc9" d="M0 0h48v48H0z"/><circle cx="24" cy="22" r="11" fill="#161513"/><circle cx="24" cy="22" r="15.500" fill="none" stroke="#e0a526" stroke-width="2"/></svg><span class="plus">+</span></div>
+<button id="like" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21S3 14.600 3 8.600A4.900 4.900 0 0 1 12 6a4.900 4.900 0 0 1 9 2.600C21 14.600 12 21 12 21z"/></svg>赞</button>
+<button><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3C6.500 3 2 6.600 2 11c0 2.600 1.500 4.800 3.900 6.300L5.500 21l4-2.200c.8.1 1.600.2 2.500.2 5.500 0 10-3.600 10-8S17.500 3 12 3zM7.500 9.700a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600zm4.500 0a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600zm4.500 0a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600z"/></svg>评论</button>
+<button id="fav" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.100 6.600.9-4.800 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.500 9.500l6.600-.9z"/></svg>收藏</button>
+<button><svg viewBox="0 0 24 24"><path d="M13 4l9 8-9 8v-5C7 15 4 17 2 20c0-6 4-11 11-11z"/></svg>分享</button></div>
+<div class="by"><b>@小田卷不服</b><br>填满黑洞</div>
+<div class="nav" aria-hidden="true"><b>首页</b><span>朋友</span><u>+</u><span>消息</span><span>我</span></div>
+</div></main>
 <div id="inset"></div>
-<script src="game.js?v=56ef738f"></script>
+<script src="game.js?v=3db1fa5d"></script>
 </body>
 </html>
