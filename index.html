@@ -3,97 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>sudox · Software you can run yourself</title>
-<meta name="description" content="sudox is a software studio. We make tools for music practice, saved knowledge, home servers, market research and campus counseling.">
-<meta name="theme-color" content="#e9eae7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="sudox">
-<meta property="og:description" content="A software studio making tools you can run yourself.">
-<meta property="og:image" content="https://sudox.top/assets/song-light-en.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2317181a'/><path d='M7 7h5v18H7zM20 7h5v18h-5z' fill='%23f2f2ef'/><path d='M13.500 7h5v11h-5z' fill='%23e8704f'/></svg>">
-<link rel="stylesheet" href="style.css">
+<title>sudox · Play before you're ready</title>
+<meta name="description" content="sudox makes MotifLab, a piano practice room that opens in your browser. The score waits for you, then it tests you. Free, no account.">
+<meta name="theme-color" content="#08090b">
+<meta property="og:title" content="Stop humming it. Play it.">
+<meta property="og:description" content="MotifLab by sudox. A piano practice room in one browser tab. Free, no account.">
+<meta property="og:image" content="https://sudox.top/assets/og.jpg">
+<meta property="og:url" content="https://sudox.top/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
+<canvas id="stage" aria-label="A piano you can play" data-zh-label="能弹的钢琴"></canvas>
+<div id="labels" aria-hidden="true"></div>
 <header>
-  <a class="name" href="#top">sudox</a>
-  <nav>
-    <a href="#contact"><span data-en>Contact</span><span data-zh>联系</span></a>
-    <button id="lang" type="button"><span data-en lang="zh-CN">中文</span><span data-zh lang="en">English</span></button>
-  </nav>
+  <a class="logo" href="#top" aria-label="sudox"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 7a3 3 0 0 1 3-3h50a3 3 0 0 1 3 3v15H31v17a3 3 0 0 1-3 3H4z" fill="#f3f2ee"/><path d="M60 57a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V46h31V29a3 3 0 0 1 3-3h22z" fill="#ff6a3d"/></svg><svg width="104" height="34" viewBox="0 -22 230 72" fill="none" stroke="currentColor" stroke-width="9.500" aria-hidden="true"><path d="M32 4.750H14.500a9.400 9.400 0 0 0 0 18.800h7.500a9.400 9.400 0 0 1 0 18.800H3M48 0v26.500a15.700 15.700 0 0 0 31.400 0V0M133.500-22v69"/><circle cx="114" cy="23.500" r="18.900"/><circle cx="167" cy="23.500" r="18.900"/><path d="M194 0l32 47M226 0l-32 47"/></svg></a>
+  <nav><button id="lang" type="button" data-zh="English">中文</button><a class="go" data-app href="https://juanbufu.github.io/motiflab/?lang=en" data-zh="打开 MotifLab">Open MotifLab</a></nav>
 </header>
 <main id="top">
-  <div class="hero">
-    <div class="lead">
-      <h1><span data-en>Software you can run yourself.</span><span data-zh>你自己就能运行的软件。</span></h1>
-      <div>
-        <p data-en>sudox is a software studio. We make tools for music practice, saved knowledge, home servers, market research and campus counseling. The source of every product here is public.</p>
-      <p data-zh>sudox 是一家软件工作室。我们做练琴、收藏知识、看管家用服务器、研究行情和校园心理咨询的工具。这里每个产品的源码都公开。</p>
-        <a class="go" href="motiflab/"><span data-en>See MotifLab</span><span data-zh>了解 MotifLab</span></a>
-      </div>
-    </div>
-    <div>
-      <div class="tune"><span data-en>Five products, one on each key.</span><span data-zh>五个产品，一键一个。</span></div>
-      <nav class="keys products" aria-label="Products">
-        <a class="w" data-n="60" href="#motiflab">MotifLab</a><a class="w" data-n="62" href="#perclip">PerClip</a><a class="w" data-n="64" href="#view"><span data-en>View</span><span data-zh>观</span></a><a class="w" data-n="65" href="#quantstack">QuantStack</a><a class="w" data-n="67" href="#psytwin">PsyTwin</a>
-        <span class="b" data-n="61" style="left:20%"></span><span class="b" data-n="63" style="left:40%"></span><span class="b" data-n="66" style="left:80%"></span>
-      </nav>
-    </div>
-  </div>
+  <section><div class="in">
+    <h1 data-zh="别光哼了，<br>弹出来。">Stop humming it.<br>Play it.</h1>
+    <p class="lead" data-zh="脑子里那段旋律，现在就让它响。sudox 做的 MotifLab，打开浏览器就能弹，免费，不用注册。">That tune in your head belongs under your fingers. MotifLab, made by sudox, opens in your browser. Free, no account.</p>
+    <p class="hint"><span class="mouse" data-zh="点亮着的键，或者敲键盘 A S D F">Click the lit key, or type A S D F</span><span class="touch" data-zh="点一下亮着的键">Tap the lit key</span></p>
+  </div></section>
 
-  <section id="motiflab" class="split">
-    <div>
-      <h2>MotifLab</h2>
-      <p data-en>Learn a song by playing it. The score waits until you find the note, and twelve lessons take you from single notes to your own arrangement.</p>
-      <p data-zh>想学一首歌，就直接弹。没找到音，谱子会等你；十二课带你从单个音练到自己编曲。</p>
-      <div class="act"><a class="go" data-en href="https://juanbufu.github.io/motiflab/?lang=en">Open MotifLab</a><a class="go" data-zh href="https://juanbufu.github.io/motiflab/?lang=zh">打开 MotifLab</a><a href="motiflab/"><span data-en>How it works</span><span data-zh>看看怎么用</span></a></div>
-      <p class="state" style="margin-top:18px"><span data-en>Live in the browser. No account.</span><span data-zh>已上线，在浏览器里用，不用注册。</span></p>
+  <section><div class="in">
+    <div class="duo">
+      <h2 data-zh="它等你。<br>也考你。">It waits.<br>Then it tests you.</h2>
+      <dl class="modes">
+        <div><dt data-zh="等我弹">Wait for me</dt><dd data-zh="音乐停在你的音上，弹对了才往下走。">The music holds at your note until you play it.</dd></div>
+        <div><dt data-zh="跟节拍">In time</dt><dd data-zh="音乐不停，每个音当场判对错，弹完给准确率。">No stopping. Every note is judged, and you get your accuracy at the end.</dd></div>
+        <div><dt data-zh="一步一步">Step by step</dt><dd data-zh="一次一个音，难的地方慢慢啃。">One note at a time, for the hard bits.</dd></div>
+      </dl>
     </div>
-    <div><picture data-en><source media="(prefers-color-scheme: dark)" srcset="assets/song-dark-en.jpg"><img src="assets/song-light-en.jpg" width="1440" height="900" loading="lazy" alt="MotifLab practice screen with a score above a piano keyboard"></picture><picture data-zh><source media="(prefers-color-scheme: dark)" srcset="assets/song-dark.jpg"><img src="assets/song-light.jpg" width="1440" height="900" loading="lazy" alt="MotifLab 练习页，谱子在上，琴键在下"></picture></div>
-  </section>
+    <div id="score"></div>
+  </div></section>
 
-  <section id="perclip" class="split">
-    <div>
-      <h2>PerClip</h2>
-      <p data-en>Share a link, a note or a file from your Android phone and it lands on your own server. Later, find it by title or browse it by topic.</p>
-      <p data-zh>在安卓手机上分享链接、文字或文件，它就存到你自己的服务器。以后按标题搜，或者按主题翻。</p>
-      <div class="act"><a href="https://github.com/juanbufu/PerClip"><span data-en>Source on GitHub</span><span data-zh>在 GitHub 查看源码</span></a></div>
-      <p class="state" style="margin-top:18px"><span data-en>Android app and server, built from source.</span><span data-zh>安卓应用和服务端，目前需要从源码构建。</span></p>
+  <section><div class="in">
+    <h2 data-zh="十二节课，<br>少开十个网页。">Twelve keys beat<br>twelve tabs.</h2>
+    <p class="lead" data-zh="从第一条 C 大调，到导出你自己写的曲子。">Twelve lessons, from your first C major scale to exporting a piece of your own.</p>
+    <ul class="list"></ul>
+  </div></section>
+
+  <section><div class="in song">
+    <h2 data-zh="脑子里那首歌，<br>写成谱。">That stuck song,<br>written down.</h2>
+    <p class="lead" data-zh="流行歌导进来，写成钢琴谱，五线谱下面就带简谱。">Bring in a pop song. Get a piano score, with jianpu numbers under the staff.</p>
+    <p class="lead" data-zh="歌曲转谱还在内测，线上版没开放。MIDI 文件现在就能导入。">Song to score is in private preview, not online yet. MIDI files work right now.</p>
+  </div></section>
+
+  <section><div class="in gear">
+    <h2 data-zh="吃灰的那台，<br>该通电了。">Dust off<br>what you own.</h2>
+    <p class="lead" data-zh="电钢琴、合成器、打击垫，能发 USB MIDI 音符的，插上就弹。什么都没有？电脑键盘也行。">Digital piano, synth, pad box. If it sends USB MIDI notes, plug it in. Nothing to plug in? Your computer keyboard plays too.</p>
+    <p class="lead" data-zh="点点看，这两台也会响。">Go on, hit the pads. They play too.</p>
+  </div></section>
+
+  <section class="tour"><div class="in">
+    <h2 data-zh="一个网页，<br>整间琴房。">One tab.<br>Whole studio.</h2>
+    <div class="caps">
+      <div><h3 data-zh="练习">Practice</h3><p data-zh="谱在上，琴在下。弹对弹错，当场就亮。">Score above, keys below. Right or wrong lights up as you play.</p></div>
+      <div><h3 data-zh="学习地图">Learning path</h3><p data-zh="四个阶段，每课一首曲子、一个目标。">Four stages. Every lesson has a piece to play and a target to hit.</p></div>
+      <div><h3 data-zh="创作">Studio</h3><p data-zh="几个和弦进去，一首编曲出来，能导出 MIDI 和 MusicXML。">Start with a few chords. Leave with a MIDI or MusicXML file.</p></div>
+      <div><h3 data-zh="乐理">Theory</h3><p data-zh="转一转五度圈，认一认和弦，练一练耳朵。">Turn the circle of fifths, name a chord, train your ear.</p></div>
     </div>
-    <div class="phone"><picture data-en><source media="(prefers-color-scheme: dark)" srcset="assets/perclip-dark.jpg"><img src="assets/perclip-light.jpg" width="390" height="844" loading="lazy" alt="PerClip on Android showing saved items grouped by topic, with sample content"></picture><picture data-zh><source media="(prefers-color-scheme: dark)" srcset="assets/perclip-dark.jpg"><img src="assets/perclip-light.jpg" width="390" height="844" loading="lazy" alt="PerClip 安卓界面，按主题归类收藏内容，图中为示例数据"></picture></div>
-  </section>
+    <div class="flat"><img loading="lazy" data-shot="practice" alt="MotifLab practice page"><img loading="lazy" data-shot="learn" alt="MotifLab learning path"><img loading="lazy" data-shot="studio" alt="MotifLab studio"><img loading="lazy" data-shot="theory" alt="MotifLab theory page"></div>
+  </div></section>
 
-  <section>
-    <dl class="list">
-    <div id="view"><dt><span data-en>View</span><span data-zh>观</span></dt><dd>
-      <p data-en>A Mac app that watches your Docker services, on this machine or over SSH. Container health, what each service is doing and its logs share one screen.</p>
-      <p data-zh>看管 Docker 服务的 Mac 应用，本机的和 SSH 连接的都行。容器是否健康、服务在忙什么、日志写了什么，一屏看完。</p>
-      <div class="act"><a href="https://github.com/juanbufu/View"><span data-en>Source on GitHub</span><span data-zh>在 GitHub 查看源码</span></a><span class="state"><span data-en>macOS, built from source.</span><span data-zh>macOS，目前需要从源码构建。</span></span></div></dd></div>
-    <div id="quantstack"><dt>QuantStack</dt><dd>
-      <p data-en>A research workspace for market data and backtests. Every experiment keeps its inputs, so a result can be run again. It does not place trades.</p>
-      <p data-zh>研究行情数据和回测的工作台。每次实验都留下输入，结果可以重跑。它不会下单交易。</p>
-      <div class="act"><a href="https://github.com/juanbufu/QuantStack"><span data-en>Source on GitHub</span><span data-zh>在 GitHub 查看源码</span></a><span class="state"><span data-en>Self-hosted, for researchers and developers.</span><span data-zh>自行部署，适合研究者和开发者。</span></span></div></dd></div>
-    <div id="psytwin"><dt>PsyTwin Sentinel</dt><dd>
-      <p data-en>A workspace for campus counseling centers. Student profiles, risk alerts, follow-ups and appointments stay in one place.</p>
-      <p data-zh>给校园心理中心用的工作台。学生档案、风险预警、跟进记录和预约都放在一处。</p>
-      <div class="act"><a href="https://github.com/juanbufu/PsyTwin-Sentinel"><span data-en>Source on GitHub</span><span data-zh>在 GitHub 查看源码</span></a><span class="state"><span data-en>Self-hosted web app.</span><span data-zh>自行部署的网页应用。</span></span></div></dd></div>
-    </dl>
-  </section>
-
-  <section id="contact">
-    <h2><span data-en>Write to us.</span><span data-zh>写信给我们。</span></h2>
-    <p data-en>sudox was founded by Xingjian Tian. Questions, bug reports and ideas all reach us here.</p>
-      <p data-zh>sudox 由 Xingjian Tian 创立。有问题、发现毛病或有想法，都写到这里。</p>
-    <a class="mail" href="mailto:ai.tian@sudox.top">ai.tian@sudox.top</a>
-  </section>
+  <section class="last"><div class="in">
+    <h2 class="big" data-zh="琴还亮着，<br>就差你了。">The piano<br>is still on.</h2>
+    <div class="row"><a class="go" data-app href="https://juanbufu.github.io/motiflab/?lang=en" data-zh="免注册，直接弹">Play MotifLab free</a><a class="mail" href="mailto:ai.tian@sudox.top">ai.tian@sudox.top</a></div>
+    <footer><span data-zh="sudox，别等会了才弹。">sudox. Play before you're ready.</span><a href="https://github.com/juanbufu/motiflab" data-zh="MotifLab 源码">MotifLab source</a></footer>
+  </div></section>
 </main>
-<footer><a href="https://github.com/juanbufu">GitHub</a></footer>
-<script>
-const root=document.documentElement;
-try{const q=new URLSearchParams(location.search).get('lang');if(q==='zh'||(!q&&localStorage.lang==='zh-CN'))root.lang='zh-CN'}catch{}
-document.getElementById('lang').onclick=()=>{root.lang=root.lang==='en'?'zh-CN':'en';try{localStorage.lang=root.lang}catch{}};
-let ctx;document.querySelectorAll('[data-n]').forEach(k=>k.addEventListener('pointerdown',()=>{
- ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();const t=ctx.currentTime,g=ctx.createGain();g.connect(ctx.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+1.4);
- [[1,1],[2,.35],[3,.12]].forEach(([h,a])=>{const o=ctx.createOscillator(),v=ctx.createGain();o.type='triangle';o.frequency.value=440*2**((k.dataset.n-69)/12)*h;v.gain.value=a;o.connect(v).connect(g);o.start(t);o.stop(t+1.45)})}));
-</script>
+<script type="module" src="home.js"></script>
 </body>
 </html>
