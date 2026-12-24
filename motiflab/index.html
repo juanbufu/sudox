@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotifLab · Learn a song by playing it</title>
+<meta name="description" content="sudox makes MotifLab, a music practice workspace that runs in the browser with a MIDI keyboard or the on-screen keys.">
+<meta name="theme-color" content="#e9eae7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="MotifLab by sudox">
+<meta property="og:description" content="Learn a song by playing it. In the browser, no account.">
+<meta property="og:image" content="https://sudox.top/assets/song-light-en.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2317181a'/><path d='M7 7h5v18H7zM20 7h5v18h-5z' fill='%23f2f2ef'/><path d='M13.500 7h5v11h-5z' fill='%23e8704f'/></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="../">sudox</a>
+  <nav>
+    <a href="#contact"><span data-en>Contact</span><span data-zh>联系</span></a>
+    <button id="lang" type="button"><span data-en lang="zh-CN">中文</span><span data-zh lang="en">English</span></button>
+  </nav>
+</header>
+<main id="top">
+  <div class="hero">
+    <div class="lead">
+      <h1><span data-en>Learn a song by playing it.</span><span data-zh>想学一首歌，就直接弹。</span></h1>
+      <div>
+        <p data-en>MotifLab is a music practice workspace that runs in your browser. Plug in a MIDI keyboard or use the on-screen keys. No account needed.</p>
+        <p data-zh>MotifLab 是在浏览器里用的音乐练习工作台。接上 MIDI 键盘，或者直接点屏幕琴键，不用注册。</p>
+        <a class="go" data-en href="https://xingjiantian.github.io/motiflab/?lang=en">Open MotifLab</a><a class="go" data-zh href="https://xingjiantian.github.io/motiflab/?lang=zh">打开 MotifLab</a>
+      </div>
+    </div>
+    <div>
+      <div class="tune" id="tune" aria-live="polite"><span data-en>Try it here. The yellow key is the next note.</span><span data-zh>在这里试试，黄色的键是下一个音。</span></div>
+      <div class="keys" id="keys" role="group" aria-label="Piano keys"></div>
+    </div>
+  </div>
+
+  <section>
+    <h2><span data-en>It waits until you find the note.</span><span data-zh>没找到音，它就等你。</span></h2>
+    <p data-en>Practice hands together or one at a time. Let the score wait for you, follow the beat, or go step by step. Staff notation, numbered notation and chord names sit above the keys. In step-by-step mode, MotifLab also scores your accuracy and saves the run.</p>
+    <p data-zh>可以双手一起练，也可以只练一只手。让谱子等你弹，跟着节拍弹，或者一步一步来。五线谱、简谱和和弦名就在琴键上方。用“一步一步”模式弹完，还会算出准确率并留下记录。</p>
+    <picture data-en><source media="(prefers-color-scheme: dark)" srcset="../assets/song-dark-en.jpg"><img class="wide" src="../assets/song-light-en.jpg" width="1440" height="900" loading="lazy" alt="MotifLab practice screen with a score above a piano keyboard and the next chord marked in yellow"></picture><picture data-zh><source media="(prefers-color-scheme: dark)" srcset="../assets/song-dark.jpg"><img class="wide" src="../assets/song-light.jpg" width="1440" height="900" loading="lazy" alt="MotifLab 练习页，谱子在上，琴键在下，下一个和弦标成黄色"></picture>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2><span data-en>Twelve lessons, from one note to your own arrangement.</span><span data-zh>十二课，从一个音到自己编曲。</span></h2>
+      <p data-en>Four stages cover pitch, chords, rhythm and arranging. Each lesson pairs a short piece with a practice setup.</p>
+      <p data-zh>四个阶段依次练音高、和弦、节奏和编曲。每一课都是一首短曲，配好了练习方式。</p>
+    </div>
+    <div><picture data-en><source media="(prefers-color-scheme: dark)" srcset="../assets/learn-dark-en.jpg"><img src="../assets/learn-light-en.jpg" width="1440" height="900" loading="lazy" alt="MotifLab learning path with four stages"></picture><picture data-zh><source media="(prefers-color-scheme: dark)" srcset="../assets/learn-dark.jpg"><img src="../assets/learn-light.jpg" width="1440" height="900" loading="lazy" alt="MotifLab 学习地图，共四个阶段"></picture></div>
+  </section>
+
+  <section>
+    <h2><span data-en>Bring your own music.</span><span data-zh>也能练你自己的曲子。</span></h2>
+    <dl>
+      <div><dt><span data-en>Import</span><span data-zh>导入</span></dt><dd><span data-en>Open a standard MIDI file and pick the track to practice. The file is read in your browser.</span><span data-zh>打开标准 MIDI 文件，选一条音轨来练。文件只在你的浏览器里读取。</span></dd></div>
+      <div><dt><span data-en>Arrange</span><span data-zh>编曲</span></dt><dd><span data-en>Start from a song's chords, shape melody, piano, bass and drums, then export MIDI or MusicXML.</span><span data-zh>从一首歌的和弦开始，编排旋律、钢琴、低音和鼓，再导出 MIDI 或 MusicXML。</span></dd></div>
+      <div><dt><span data-en>Requirements</span><span data-zh>使用条件</span></dt><dd><span data-en>MIDI devices need Chrome or Edge. The interface comes in English and Chinese.</span><span data-zh>连接 MIDI 设备需要 Chrome 或 Edge。界面有中文和英文。</span></dd></div>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2><span data-en>Made by sudox.</span><span data-zh>由 sudox 制作。</span></h2>
+    <p data-en>MotifLab is live and still growing. If you play it and something feels wrong, write to us.</p>
+    <p data-zh>MotifLab 已经上线，还在继续完善。用着哪里不对劲，写信告诉我们。</p>
+    <a class="mail" href="mailto:ai.tian@sudox.top">ai.tian@sudox.top</a>
+  </section>
+</main>
+<footer><a href="https://github.com/XingjianTian/motiflab"><span data-en>MotifLab source on GitHub</span><span data-zh>在 GitHub 查看 MotifLab 源码</span></a></footer>
+<script>
+const root=document.documentElement,setLang=l=>{root.lang=l;try{localStorage.lang=l}catch{}};
+try{const q=new URLSearchParams(location.search).get('lang');if(q==='zh'||(!q&&localStorage.lang==='zh-CN'))root.lang='zh-CN'}catch{}
+document.getElementById('lang').onclick=()=>setLang(root.lang==='en'?'zh-CN':'en');
+// two octaves from C4; the tune is MotifLab's own practice piece
+const names=['C','C sharp','D','D sharp','E','F','F sharp','G','G sharp','A','A sharp','B'],black=[1,3,6,8,10],tune=[64,65,67,65,64,62,60,62,60];
+const box=document.getElementById('keys'),keys={};let step=0,ctx,whites=0;
+for(let m=60;m<84;m++){const n=m%12,k=document.createElement('button');k.type='button';k.setAttribute('aria-label',names[n]+(m<72?' 4':' 5'));
+ if(black.includes(n)){k.className='b';k.dataset.at=whites}else{k.className='w';whites++}
+ if(m>=72)k.classList.add('far');k.onpointerdown=()=>play(m);k.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();play(m)}};keys[m]=k;box.append(k)}
+function layout(){const n=matchMedia('(max-width:760px)').matches?7:14;box.querySelectorAll('.b').forEach(k=>{k.style.left=k.dataset.at/n*100+'%';k.style.width=58/n+'%'})}
+function mark(){Object.values(keys).forEach(k=>k.classList.remove('next'));keys[tune[step]].classList.add('next')}
+function play(m){ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();const t=ctx.currentTime,g=ctx.createGain();g.connect(ctx.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+1.400);
+ [[1,1],[2,.35],[3,.12]].forEach(([h,a])=>{const o=ctx.createOscillator(),v=ctx.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12)*h;v.gain.value=a;o.connect(v).connect(g);o.start(t);o.stop(t+1.450)});
+ const k=keys[m];k.classList.add('on');setTimeout(()=>k.classList.remove('on'),180);
+ if(m===tune[step]){step++;if(step===tune.length){step=0;document.getElementById('tune').innerHTML='<span data-en>That was the whole tune. Play it again, or open MotifLab for the full version.</span><span data-zh>整段弹完了。可以再来一遍，或者打开 MotifLab 弹完整版。</span>'}mark()}}
+layout();mark();addEventListener('resize',layout);
+</script>
+</body>
+</html>
