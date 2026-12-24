@@ -33,7 +33,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;opa
 .side button:active svg{transform:scale(.88)}.side [aria-pressed=true] svg{animation:pop .38s ease-out}
 #like[aria-pressed=true] svg{color:#fe2c55}#fav[aria-pressed=true] svg{color:#ffc300}
 @keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.22)}}
-.who{position:relative;margin-bottom:6px;display:grid;justify-items:center}.who svg{width:47px;height:47px;border-radius:50%;box-shadow:0 0 0 1.6px #fff;filter:none}
+.who{position:relative;margin-bottom:6px;display:grid;justify-items:center}.who img{display:block;box-sizing:border-box;width:47px;height:47px;border-radius:50%;border:1.6px solid #fff;object-fit:cover}
 .plus{position:absolute;bottom:-9px;width:20px;height:20px;border-radius:50%;background:#fe2c55;font-size:17px;line-height:19px;text-align:center;font-weight:600;text-shadow:none}
 .by{position:absolute;left:15px;bottom:calc(64px + var(--b));right:100px;line-height:1.55;font-size:14px}.by b{font-size:16.5px}
 .nav{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(50px + var(--b));padding-bottom:var(--b);display:flex;justify-content:space-around;align-items:center;background:#000;font-size:15.5px;color:rgba(255,255,255,.72)}
@@ -50,7 +50,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;opa
 <div class="status" aria-hidden="true"><span id="time">20:48</span><svg viewBox="0 0 62 12" fill="#14120f"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.500" width="3" height="9.500" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="33.500" y=".6" width="24" height="10.800" rx="3" fill="none" stroke="#14120f" stroke-width="1.200"/><rect x="35.500" y="2.600" width="17" height="6.800" rx="1.500"/><rect x="59" y="4" width="2" height="4" rx="1"/></svg></div>
 <div class="tabs" aria-hidden="true"><i>关注</i><span>推荐</span></div>
 <svg aria-hidden="true" class="search" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5 5"/></svg>
-<div class="side"><div class="who" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#eadfc9" d="M0 0h48v48H0z"/><circle cx="24" cy="22" r="11" fill="#161513"/><circle cx="24" cy="22" r="15.500" fill="none" stroke="#e0a526" stroke-width="2"/></svg><span class="plus">+</span></div>
+<div class="side"><div class="who" aria-hidden="true"><img src="face.jpg" alt=""><span class="plus">+</span></div>
 <button id="like" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21S3 14.600 3 8.600A4.900 4.900 0 0 1 12 6a4.900 4.900 0 0 1 9 2.600C21 14.600 12 21 12 21z"/></svg>赞</button>
 <button><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3C6.500 3 2 6.600 2 11c0 2.600 1.500 4.800 3.900 6.300L5.500 21l4-2.200c.8.1 1.600.2 2.500.2 5.500 0 10-3.600 10-8S17.500 3 12 3zM7.500 9.700a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600zm4.500 0a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600zm4.500 0a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600z"/></svg>评论</button>
 <button id="fav" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.100 6.600.9-4.800 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.500 9.500l6.600-.9z"/></svg>收藏</button>
